@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 
 # Import routes
-from routes import auth, products
+from routes import auth, products, categories, reviews
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -32,6 +32,8 @@ async def root():
 # Include route modules
 api_router.include_router(auth.router)
 api_router.include_router(products.router)
+api_router.include_router(categories.router)
+api_router.include_router(reviews.router)
 
 # Include the main router in the app
 app.include_router(api_router)
