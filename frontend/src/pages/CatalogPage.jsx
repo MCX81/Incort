@@ -41,17 +41,13 @@ const CatalogPage = () => {
   // Filter products based on URL params and filters
   useEffect(() => {
     let filtered = [...products];
-    let hasActiveFilters = false;
 
     // Filter by category from URL
-    const categoryParam = searchParams.get('category');
     if (categoryParam) {
       filtered = filtered.filter(p => p.categorySlug === categoryParam);
-      hasActiveFilters = true;
     }
 
     // Filter by search query
-    const searchParam = searchParams.get('search');
     if (searchParam) {
       const query = searchParam.toLowerCase();
       filtered = filtered.filter(p =>
@@ -60,19 +56,15 @@ const CatalogPage = () => {
         p.category.toLowerCase().includes(query) ||
         p.brand.toLowerCase().includes(query)
       );
-      hasActiveFilters = true;
     }
 
     // Filter by sale
-    const filterParam = searchParams.get('filter');
     if (filterParam === 'sale') {
       filtered = filtered.filter(p => p.oldPrice);
-      hasActiveFilters = true;
     } else if (filterParam === 'nou') {
       // For demo, show last 4 products as new
       const newProductIds = products.slice(-4).map(p => p.id);
       filtered = filtered.filter(p => newProductIds.includes(p.id));
-      hasActiveFilters = true;
     }
 
     // Apply selected category filters
