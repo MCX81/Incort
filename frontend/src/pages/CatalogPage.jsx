@@ -314,19 +314,42 @@ const CatalogPage = () => {
               </div>
             ) : (
               <div className="bg-white rounded-lg p-12 text-center">
-                <p className="text-gray-500 text-lg">Nu am găsit produse care să corespundă filtrelor.</p>
-                <Button
-                  variant="outline"
-                  className="mt-4"
-                  onClick={() => {
-                    setSelectedCategories([]);
-                    setSelectedBrands([]);
-                    setPriceRange([0, 2000]);
-                    setShowInStock(false);
-                  }}
-                >
-                  Resetează Filtrele
-                </Button>
+                <div className="max-w-md mx-auto">
+                  <div className="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    Nu am găsit produse în această categorie
+                  </h3>
+                  <p className="text-gray-600 mb-6">
+                    {categoryParam 
+                      ? 'Această categorie este în curs de completare. Verifică celelalte categorii sau explorează toate produsele.'
+                      : 'Încearcă să ajustezi filtrele sau explorează toate produsele disponibile.'}
+                  </p>
+                  <div className="flex gap-3 justify-center">
+                    <Button
+                      className="bg-green-600 hover:bg-green-700"
+                      onClick={() => {
+                        window.location.href = '/catalog';
+                      }}
+                    >
+                      Vezi Toate Produsele
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setSelectedCategories([]);
+                        setSelectedBrands([]);
+                        setPriceRange([0, 2000]);
+                        setShowInStock(false);
+                      }}
+                    >
+                      Resetează Filtrele
+                    </Button>
+                  </div>
+                </div>
               </div>
             )}
           </div>
