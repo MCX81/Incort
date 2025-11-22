@@ -104,7 +104,7 @@ const CatalogPage = () => {
     }
 
     setFilteredProducts(filtered);
-  }, [searchParams, selectedCategories, selectedBrands, priceRange, showInStock, sortBy]);
+  }, [searchParams, selectedCategories, selectedBrands, priceRange, showInStock, sortBy, categoryParam, searchParam, filterParam]);
 
   const handleCategoryChange = (slug) => {
     setSelectedCategories(prev =>
