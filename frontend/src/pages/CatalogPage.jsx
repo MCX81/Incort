@@ -32,6 +32,11 @@ const CatalogPage = () => {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [showInStock, setShowInStock] = useState(false);
+  
+  // Get URL params for empty state message
+  const categoryParam = searchParams.get('category');
+  const searchParam = searchParams.get('search');
+  const filterParam = searchParams.get('filter');
 
   // Filter products based on URL params and filters
   useEffect(() => {
