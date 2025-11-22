@@ -11,10 +11,7 @@ import os
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 # Get DB connection
-from motor.motor_asyncio import AsyncIOMotorClient
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ.get('DB_NAME', 'incort_ro')]
+from database import db
 
 @router.post("/register", response_model=dict)
 async def register(user_data: UserCreate):
