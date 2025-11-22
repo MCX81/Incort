@@ -32,3 +32,12 @@
         transform: rotate(360deg);
     }
 }
+
+/* Hide Emergent watermark from screenshots */
+[style*="Made with Emergent"] {
+    display: none !important;
+}
+
+div[style*="position: fixed"][style*="bottom: 10px"][style*="right: 10px"] {
+    display: none !important;
+}
