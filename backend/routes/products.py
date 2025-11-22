@@ -10,10 +10,7 @@ import os
 router = APIRouter(prefix="/products", tags=["Products"])
 
 # Get DB connection
-from motor.motor_asyncio import AsyncIOMotorClient
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ.get('DB_NAME', 'incort_ro')]
+from database import db
 
 @router.get("", response_model=dict)
 async def get_products(
